@@ -56,6 +56,7 @@ input:focus{outline:2px solid var(--ac2);outline-offset:1px}
 .bar{height:7px;border-radius:9px;background:#eee;margin:7px 0 6px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:9px;background:var(--ac2)}
 .bar.good i{background:var(--ok)}
+.pnote{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:14px;color:#4a4440}.lnk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ac);text-decoration:underline;cursor:pointer}
 .doc{background:#fff4ec;border:1px solid #f0c9ad;border-radius:14px;padding:14px 16px;margin:16px 0;color:#7a3a17}
 .rt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .rt div{background:var(--bg);border-radius:14px;padding:12px 14px}
@@ -162,7 +163,7 @@ function pick(inp,src){inp.onchange=function(){var f=inp.files&&inp.files[0];if(
     st.img=c.toDataURL('image/jpeg',0.82);st.src=src;URL.revokeObjectURL(url);$('#drop').innerHTML='';var p=new Image();p.src=st.img;p.alt='Your photo';$('#drop').appendChild(p);$('#go').disabled=false};
   im.onerror=function(){$('#e2').textContent='This photo could not be opened. Please try a JPG or PNG.'};im.src=url;inp.value=''}}
 pick($('#fcam'),'camera');pick($('#fup'),'upload');
-var MSG={not_skin:'We could not see skin clearly in this photo. Please take a close, sharp photo of your skin in daylight.',unclear:'This photo is too dark, blurry or far away for a good reading. Please try again in daylight, a little closer.',private:'Please do not upload private photos. Try your face, hands, feet or another area.',minor:'This skin check is for adults 18 and over.',too_many:'You have done a few checks in the last hour. Please try again a little later.',busy:'Lots of people are checking right now. Please try again in a few minutes.',photo:'Please add a photo first.',photo_size:'This photo is too large. Please try another one.',email:'Please check your email address.',name:'Please add your name.',adult:'This skin check is for adults 18 and over.',error:'Something went wrong on our side. Please try again.'};
+var MSG={not_skin:'We could not see skin clearly in this photo. Please take a close, sharp photo of your skin in daylight.',private:'Please do not upload private photos. Try your face, hands, feet or another area.',minor:'This skin check is for adults 18 and over.',too_many:'You have done a few checks in the last hour. Please try again a little later.',busy:'Lots of people are checking right now. Please try again in a few minutes.',photo:'Please add a photo first.',photo_size:'This photo is too large. Please try another one.',email:'Please check your email address.',name:'Please add your name.',adult:'This skin check is for adults 18 and over.',error:'Something went wrong on our side. Please try again.'};
 var timer;
 function steps(){var i=0;$$('.stp').forEach(function(p){p.className='stp'});$$('.stp')[0].classList.add('on');clearInterval(timer);timer=setInterval(function(){var ps=$$('.stp');if(i<ps.length-1){ps[i].className='stp done';i++;ps[i].classList.add('on')}},1300)}
 $('#go').onclick=function(){if(!st.img)return;show('#s3');steps();
@@ -175,6 +176,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 var LV={light:28,medium:58,strong:88,good:100},LT={light:'Light',medium:'Medium',strong:'Strong',good:'Looks good'};
 function render(d){var h='<span class="kick">Your skin report</span><h2 style="margin-top:10px">'+esc(me.name.split(' ')[0])+', here is what we see</h2>';
   h+='<p>'+esc(d.summary)+'</p><div>'+(d.area?'<span class="pill">Area: '+esc(d.area)+'</span>':'')+(d.skin_type?'<span class="pill">Skin: '+esc(d.skin_type)+'</span>':'')+'</div>';
+  if(d.photo_note)h+='<div class="pnote"><b>About your photo:</b> '+esc(d.photo_note)+' <button type="button" class="lnk" id="retake">Try another photo</button></div>';
   if(d.see_doctor)h+='<div class="doc"><b>Please check this with a dermatologist.</b><br>'+esc(d.doctor_note)+'</div>';
   if(d.findings&&d.findings.length){h+='<h3>What we see</h3>';d.findings.forEach(function(f){h+='<div class="fd"><b>'+esc(f.name)+' <span class="w">'+esc(LT[f.level]||'')+(f.where?' · '+esc(f.where):'')+'</span></b><div class="bar'+(f.level==='good'?' good':'')+'"><i style="width:'+(LV[f.level]||30)+'%"></i></div><span class="w">'+esc(f.note)+'</span></div>'})}
   if(d.routine&&(d.routine.am.length||d.routine.pm.length)){h+='<h3>Your simple routine</h3><div class="rt"><div><b>Morning</b><ol>'+d.routine.am.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol></div><div><b>Night</b><ol>'+d.routine.pm.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol></div></div>'}
@@ -183,7 +185,7 @@ function render(d){var h='<span class="kick">Your skin report</span><h2 style="m
   h+='<div class="mail">On the live site, this report is also emailed to '+esc(me.email)+'. (Switched off on this test page.)</div>';
   h+='<button class="btn ghost" id="again">Check another area</button>';
   h+='<p class="disc">This is an AI skin care guide based on one photo, not a medical diagnosis. Results depend on light and photo quality. For any skin problem that hurts, bleeds, spreads or worries you, please see a dermatologist.</p>';
-  $('#s4').innerHTML=h;show('#s4');$('#again').onclick=function(){st.img='';$('#drop').textContent='Your photo shows here';$('#go').disabled=true;show('#s2')}}
+  $('#s4').innerHTML=h;show('#s4');var rt=$('#retake');if(rt)rt.onclick=function(){$('#again').click()};$('#again').onclick=function(){st.img='';$('#drop').textContent='Your photo shows here';$('#go').disabled=true;show('#s2')}}
 })();
 </script>
 </body>
