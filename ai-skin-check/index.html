@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Free AI skin check (test)</title>
+<style>
+:root{--ac:#1F2A44;--ac2:#C8A15A;--bg:#FCEFE5;--card:#fff;--line:#eadfd4;--txt:#1d1d1f;--mut:#6b6460;--ok:#2f7d5b;--warn:#b5562c;--r:18px}
+html[data-b=jb]{--ac:#173c3e;--ac2:#15968C;--bg:#F5FBFB;--line:#d5e9ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--txt);background:var(--bg)}
+.testbar{background:#222;color:#fff;font-size:13px;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap}
+.testbar button{background:#444;color:#fff;border:0;border-radius:99px;padding:5px 12px;font:inherit;cursor:pointer}
+.testbar button.on{background:#fff;color:#222;font-weight:600}
+header{text-align:center;padding:22px 16px 4px;font:600 20px/1.2 Georgia,serif;letter-spacing:.02em;color:var(--ac)}
+main{max-width:620px;margin:0 auto;padding:12px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.05)}
+h1{font:600 30px/1.15 Georgia,serif;margin:6px 0 10px;color:var(--ac)}
+h2{font:600 22px/1.2 Georgia,serif;margin:0 0 10px;color:var(--ac)}
+h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin:26px 0 10px}
+.kick{display:inline-block;background:var(--ac2);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:99px}
+.lead{color:var(--mut);margin:0 0 18px;font-size:17px}
+.pts{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:8px}
+.pts li{padding-left:28px;position:relative}
+.pts li:before{content:"";position:absolute;left:4px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ac2)}
+label.f{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+input[type=text],input[type=email]{width:100%;padding:13px 14px;border:1px solid #cfc6bd;border-radius:12px;font:inherit;background:#fff}
+input:focus{outline:2px solid var(--ac2);outline-offset:1px}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:14px;color:#3c3836;cursor:pointer}
+.tick input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--ac);flex:none}
+.btn{display:block;width:100%;margin-top:20px;padding:15px 18px;border:0;border-radius:99px;background:var(--ac);color:#fff;font:600 17px/1 inherit;font-family:inherit;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ac);border:1.5px solid var(--ac)}
+.small{font-size:13px;color:var(--mut);margin-top:14px}
+.small a{color:inherit}
+.err{color:var(--warn);font-size:14px;margin-top:10px;min-height:1em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{border:1px solid #cfc6bd;background:#fff;border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.two .btn{margin:0;font-size:15px}
+.drop{margin-top:16px;border:2px dashed #d6cabd;border-radius:16px;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mut);overflow:hidden;background:#fffdfb}
+.drop img{max-width:100%;max-height:340px;display:block}
+.hint{font-size:14px;color:var(--mut);margin:12px 0 0;padding-left:18px}
+.load{text-align:center;padding:30px 10px}
+.spin{width:54px;height:54px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--ac2);margin:0 auto 18px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.stp{color:var(--mut);margin:6px 0}
+.stp.on{color:var(--txt);font-weight:600}
+.stp.done{color:var(--ok)}
+.pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px;margin:0 6px 6px 0}
+.fd{border-top:1px solid var(--line);padding:12px 0}
+.fd b{display:block}
+.fd .w{font-size:13px;color:var(--mut)}
+.bar{height:7px;border-radius:9px;background:#eee;margin:7px 0 6px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--ac2)}
+.bar.good i{background:var(--ok)}
+.doc{background:#fff4ec;border:1px solid #f0c9ad;border-radius:14px;padding:14px 16px;margin:16px 0;color:#7a3a17}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rt div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.rt ol{margin:6px 0 0;padding-left:18px;font-size:14px}
+.prods{display:grid;gap:12px}
+.pc{display:grid;grid-template-columns:86px 1fr;gap:14px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:inherit;background:#fff}
+.pc img{width:86px;height:86px;object-fit:contain;border-radius:10px;background:var(--bg)}
+.pc b{display:block;font-size:15px;line-height:1.3}
+.pc .pr{font-weight:700;color:var(--ac);font-size:14px;margin:3px 0}
+.pc .why{font-size:13px;color:var(--mut)}
+.pc .go{font-size:13px;font-weight:600;color:var(--ac);text-decoration:underline}
+.tips{padding-left:18px;margin:0}
+.mail{background:var(--ac);color:#fff;border-radius:14px;padding:14px 16px;margin-top:22px;font-size:15px}
+.disc{font-size:12px;color:var(--mut);margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:480px){h1{font-size:26px}.card{padding:22px 16px}.rt{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="testbar">TEST PAGE, not live. Brand: <button data-br="sk">Skinolin</button><button data-br="jb">JB Skincare</button></div>
+<header id="logo">SKINOLIN</header>
+<main>
+
+<!-- STEP 1: name + email -->
+<section class="card" id="s1">
+  <span class="kick">Free AI skin check</span>
+  <h1>Your personal skin report in 2 minutes</h1>
+  <p class="lead">Drop your name and email, add a photo of your skin (face or any area), and our AI reads it for you.</p>
+  <ul class="pts">
+    <li>Reads your face, hands, feet or any skin area</li>
+    <li>See what your skin needs, with a simple routine</li>
+    <li>Products picked for your skin, from <span class="bn">Skinolin</span></li>
+  </ul>
+  <form id="f1" novalidate>
+    <label class="f" for="nm">Your name</label>
+    <input type="text" id="nm" autocomplete="name" maxlength="60" required>
+    <label class="f" for="em">Your email (we send your report here)</label>
+    <input type="email" id="em" autocomplete="email" maxlength="120" required>
+    <label class="tick"><input type="checkbox" id="ad"> I am 18 or older</label>
+    <label class="tick"><input type="checkbox" id="mk"> Send me skin tips and offers from <span class="bn">Skinolin</span> (optional)</label>
+    <div class="err" id="e1"></div>
+    <button class="btn" type="submit">Start my free skin check</button>
+  </form>
+  <p class="small">Your photo is sent to our AI only to read it, and is not saved. We keep your name, email and result to send you the report. <a class="pp" href="https://www.skinolin.com/policies/privacy-policy" target="_blank" rel="noopener">Privacy policy</a></p>
+</section>
+
+<!-- STEP 2: photo -->
+<section class="card" id="s2" hidden>
+  <span class="kick">Step 2 of 2</span>
+  <h2>Add a photo of your skin, <span class="fn"></span></h2>
+  <label class="f">Which area is it? (optional)</label>
+  <div class="chips" id="areas">
+    <button type="button" class="chip" data-a="face">Face</button><button type="button" class="chip" data-a="neck">Neck</button><button type="button" class="chip" data-a="hands">Hands</button><button type="button" class="chip" data-a="feet">Feet</button><button type="button" class="chip" data-a="arms">Arms</button><button type="button" class="chip" data-a="legs">Legs</button><button type="button" class="chip" data-a="back">Back</button><button type="button" class="chip" data-a="body">Other</button>
+  </div>
+  <div class="two">
+    <button type="button" class="btn ghost" id="cam">Take a photo</button>
+    <button type="button" class="btn ghost" id="up">Upload a photo</button>
+  </div>
+  <input type="file" id="fcam" accept="image/*" capture="user" hidden>
+  <input type="file" id="fup" accept="image/*" hidden>
+  <div class="drop" id="drop">Your photo shows here</div>
+  <ul class="hint"><li>Daylight, close up, in focus</li><li>No filter, no heavy makeup</li><li>Please no private or intimate photos</li></ul>
+  <div class="err" id="e2"></div>
+  <button class="btn" id="go" disabled>Check my skin</button>
+</section>
+
+<!-- STEP 3: loading -->
+<section class="card load" id="s3" hidden>
+  <div class="spin"></div>
+  <h2>Reading your skin...</h2>
+  <p class="stp" data-i="0">Checking your photo</p>
+  <p class="stp" data-i="1">Looking at tone, texture, oil and dryness</p>
+  <p class="stp" data-i="2">Building your routine</p>
+  <p class="stp" data-i="3">Picking products for you</p>
+</section>
+
+<!-- STEP 4: result -->
+<section class="card" id="s4" hidden></section>
+
+</main>
+<script>
+(function(){
+var HOOK='https://n8n.roguecoachteams.com/webhook/ai-skin-check';
+var B={sk:{name:'Skinolin',logo:'SKINOLIN',pp:'https://www.skinolin.com/policies/privacy-policy'},jb:{name:'JB Skincare',logo:'JB SKINCARE',pp:'https://www.jbskincare.in/privacy-policy'}};
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var st={br:(/[?&]b=jb/.test(location.search)?'jb':'sk'),area:'',img:'',src:''};
+var vid=(localStorage.getItem('lnc_aisc_vid')||Math.random().toString(36).slice(2,10));localStorage.setItem('lnc_aisc_vid',vid);
+function brand(b){st.br=b;document.documentElement.setAttribute('data-b',b);$('#logo').textContent=B[b].logo;$$('.bn').forEach(function(e){e.textContent=B[b].name});$('.pp').href=B[b].pp;$$('.testbar button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-br')===b)})}
+$$('.testbar button').forEach(function(x){x.onclick=function(){brand(x.getAttribute('data-br'))}});brand(st.br);
+function show(id){['#s1','#s2','#s3','#s4'].forEach(function(s){$(s).hidden=(s!==id)});window.scrollTo({top:0,behavior:'smooth'})}
+var me={};try{me=JSON.parse(localStorage.getItem('lnc_aisc_me')||'{}')}catch(e){}
+if(me.name){$('#nm').value=me.name;$('#em').value=me.email||'';$('#ad').checked=!!me.adult;$('#mk').checked=!!me.mkt}
+$('#f1').onsubmit=function(ev){ev.preventDefault();var n=$('#nm').value.trim(),e=$('#em').value.trim();
+  if(!n){$('#e1').textContent='Please add your name.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e)){$('#e1').textContent='Please check your email address.';return}
+  if(!$('#ad').checked){$('#e1').textContent='This skin check is for adults 18 and over.';return}
+  $('#e1').textContent='';me={name:n,email:e,adult:true,mkt:$('#mk').checked};localStorage.setItem('lnc_aisc_me',JSON.stringify(me));
+  $('.fn').textContent=n.split(' ')[0];show('#s2')};
+$$('#areas .chip').forEach(function(c){c.onclick=function(){var on=!c.classList.contains('on');$$('#areas .chip').forEach(function(x){x.classList.remove('on')});if(on)c.classList.add('on');st.area=on?c.getAttribute('data-a'):''}});
+$('#cam').onclick=function(){$('#fcam').click()};$('#up').onclick=function(){$('#fup').click()};
+function pick(inp,src){inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;$('#e2').textContent='';
+  if(!/^image\//.test(f.type)&&!/\.(jpe?g|png|webp|heic)$/i.test(f.name)){$('#e2').textContent='Please choose a photo.';return}
+  var url=URL.createObjectURL(f),im=new Image();im.onload=function(){var M=1024,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    st.img=c.toDataURL('image/jpeg',0.82);st.src=src;URL.revokeObjectURL(url);$('#drop').innerHTML='';var p=new Image();p.src=st.img;p.alt='Your photo';$('#drop').appendChild(p);$('#go').disabled=false};
+  im.onerror=function(){$('#e2').textContent='This photo could not be opened. Please try a JPG or PNG.'};im.src=url;inp.value=''}}
+pick($('#fcam'),'camera');pick($('#fup'),'upload');
+var MSG={not_skin:'We could not see skin clearly in this photo. Please take a close, sharp photo of your skin in daylight.',unclear:'This photo is too dark, blurry or far away for a good reading. Please try again in daylight, a little closer.',private:'Please do not upload private photos. Try your face, hands, feet or another area.',minor:'This skin check is for adults 18 and over.',too_many:'You have done a few checks in the last hour. Please try again a little later.',busy:'Lots of people are checking right now. Please try again in a few minutes.',photo:'Please add a photo first.',photo_size:'This photo is too large. Please try another one.',email:'Please check your email address.',name:'Please add your name.',adult:'This skin check is for adults 18 and over.',error:'Something went wrong on our side. Please try again.'};
+var timer;
+function steps(){var i=0;$$('.stp').forEach(function(p){p.className='stp'});$$('.stp')[0].classList.add('on');clearInterval(timer);timer=setInterval(function(){var ps=$$('.stp');if(i<ps.length-1){ps[i].className='stp done';i++;ps[i].classList.add('on')}},1300)}
+$('#go').onclick=function(){if(!st.img)return;show('#s3');steps();
+  var fd=new URLSearchParams({br:st.br,name:me.name,email:me.email,adult:'1',mkt:me.mkt?'1':'0',area:st.area,src:st.src,img:st.img,dev:(innerWidth<760?'Phone ':'Computer ')+innerWidth+'px',vid:vid,test:'1'});
+  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},70000);
+  fetch(HOOK,{method:'POST',body:fd,signal:ctl.signal}).then(function(r){return r.json()}).then(function(d){clearTimeout(to);clearInterval(timer);
+    if(!d.ok){show('#s2');$('#e2').textContent=MSG[d.reason]||MSG.error;return}render(d)})
+  .catch(function(){clearTimeout(to);clearInterval(timer);show('#s2');$('#e2').textContent='We could not reach the skin check. Please check your internet and try again.'})};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var LV={light:28,medium:58,strong:88,good:100},LT={light:'Light',medium:'Medium',strong:'Strong',good:'Looks good'};
+function render(d){var h='<span class="kick">Your skin report</span><h2 style="margin-top:10px">'+esc(me.name.split(' ')[0])+', here is what we see</h2>';
+  h+='<p>'+esc(d.summary)+'</p><div>'+(d.area?'<span class="pill">Area: '+esc(d.area)+'</span>':'')+(d.skin_type?'<span class="pill">Skin: '+esc(d.skin_type)+'</span>':'')+'</div>';
+  if(d.see_doctor)h+='<div class="doc"><b>Please check this with a dermatologist.</b><br>'+esc(d.doctor_note)+'</div>';
+  if(d.findings&&d.findings.length){h+='<h3>What we see</h3>';d.findings.forEach(function(f){h+='<div class="fd"><b>'+esc(f.name)+' <span class="w">'+esc(LT[f.level]||'')+(f.where?' · '+esc(f.where):'')+'</span></b><div class="bar'+(f.level==='good'?' good':'')+'"><i style="width:'+(LV[f.level]||30)+'%"></i></div><span class="w">'+esc(f.note)+'</span></div>'})}
+  if(d.routine&&(d.routine.am.length||d.routine.pm.length)){h+='<h3>Your simple routine</h3><div class="rt"><div><b>Morning</b><ol>'+d.routine.am.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol></div><div><b>Night</b><ol>'+d.routine.pm.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol></div></div>'}
+  if(d.products&&d.products.length){h+='<h3>Picked for your skin</h3><div class="prods">';d.products.forEach(function(p){h+='<a class="pc" href="'+esc(p.url)+'" target="_blank" rel="noopener"><img src="'+esc(p.img)+'" alt="" loading="lazy"><span><b>'+esc(p.name)+'</b><span class="pr">Rs '+Number(p.price||0).toLocaleString('en-IN')+'</span><span class="why">'+esc(p.why)+'</span><br><span class="go">View product</span></span></a>'});h+='</div>'}
+  if(d.tips&&d.tips.length){h+='<h3>Everyday tips</h3><ul class="tips">'+d.tips.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ul>'}
+  h+='<div class="mail">On the live site, this report is also emailed to '+esc(me.email)+'. (Switched off on this test page.)</div>';
+  h+='<button class="btn ghost" id="again">Check another area</button>';
+  h+='<p class="disc">This is an AI skin care guide based on one photo, not a medical diagnosis. Results depend on light and photo quality. For any skin problem that hurts, bleeds, spreads or worries you, please see a dermatologist.</p>';
+  $('#s4').innerHTML=h;show('#s4');$('#again').onclick=function(){st.img='';$('#drop').textContent='Your photo shows here';$('#go').disabled=true;show('#s2')}}
+})();
+</script>
+</body>
+</html>
