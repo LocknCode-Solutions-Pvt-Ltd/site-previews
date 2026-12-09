@@ -94,8 +94,8 @@ input:focus{outline:2px solid var(--ac2);outline-offset:1px}
     <input type="text" id="nm" autocomplete="name" maxlength="60" required>
     <label class="f" for="em">Your email (we send your report here)</label>
     <input type="email" id="em" autocomplete="email" maxlength="120" required>
-    <label class="tick"><input type="checkbox" id="ad"> I am 18 or older</label>
-    <label class="tick"><input type="checkbox" id="mk"> Send me skin tips and offers from <span class="bn">Skinolin</span> (optional)</label>
+    <label class="tick"><input type="checkbox" id="ad"><span>I am 18 or older</span></label>
+    <label class="tick"><input type="checkbox" id="mk"><span>Send me skin tips and offers from <span class="bn">Skinolin</span> (optional)</span></label>
     <div class="err" id="e1"></div>
     <button class="btn" type="submit">Start my free skin check</button>
   </form>
@@ -178,7 +178,7 @@ function render(d){var h='<span class="kick">Your skin report</span><h2 style="m
   if(d.see_doctor)h+='<div class="doc"><b>Please check this with a dermatologist.</b><br>'+esc(d.doctor_note)+'</div>';
   if(d.findings&&d.findings.length){h+='<h3>What we see</h3>';d.findings.forEach(function(f){h+='<div class="fd"><b>'+esc(f.name)+' <span class="w">'+esc(LT[f.level]||'')+(f.where?' · '+esc(f.where):'')+'</span></b><div class="bar'+(f.level==='good'?' good':'')+'"><i style="width:'+(LV[f.level]||30)+'%"></i></div><span class="w">'+esc(f.note)+'</span></div>'})}
   if(d.routine&&(d.routine.am.length||d.routine.pm.length)){h+='<h3>Your simple routine</h3><div class="rt"><div><b>Morning</b><ol>'+d.routine.am.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol></div><div><b>Night</b><ol>'+d.routine.pm.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ol></div></div>'}
-  if(d.products&&d.products.length){h+='<h3>Picked for your skin</h3><div class="prods">';d.products.forEach(function(p){h+='<a class="pc" href="'+esc(p.url)+'" target="_blank" rel="noopener"><img src="'+esc(p.img)+'" alt="" loading="lazy"><span><b>'+esc(p.name)+'</b><span class="pr">Rs '+Number(p.price||0).toLocaleString('en-IN')+'</span><span class="why">'+esc(p.why)+'</span><br><span class="go">View product</span></span></a>'});h+='</div>'}
+  if(d.products&&d.products.length){h+='<h3>Picked for your skin</h3><div class="prods">';d.products.forEach(function(p){h+='<a class="pc" href="'+esc(p.url)+'" target="_blank" rel="noopener"><img src="'+esc(p.img)+'" alt=""><span><b>'+esc(p.name)+'</b><span class="pr">Rs '+Number(p.price||0).toLocaleString('en-IN')+'</span><span class="why">'+esc(p.why)+'</span><br><span class="go">View product</span></span></a>'});h+='</div>'}
   if(d.tips&&d.tips.length){h+='<h3>Everyday tips</h3><ul class="tips">'+d.tips.map(function(s){return'<li>'+esc(s)+'</li>'}).join('')+'</ul>'}
   h+='<div class="mail">On the live site, this report is also emailed to '+esc(me.email)+'. (Switched off on this test page.)</div>';
   h+='<button class="btn ghost" id="again">Check another area</button>';
